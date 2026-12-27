@@ -95,7 +95,9 @@ Four formats: **knockout** (3–32), **double KO** with winners and losers brack
 
 <p align="center"><img src="https://raw.githubusercontent.com/Wadim-dev/DartNest_ha/main/docs/images/tv.png" alt="Scoreboard on the TV, rest screen with clock and ranking, TV settings on the phone" width="900"></p>
 
-Open **DartNest → TV**, tick your TV and tap **Show on TV** – the score appears big on **Fire TV or Google TV**, live with every dart. Between games the TV shows the clock, the ranking and the last games. Switch on **Show by itself when a game starts** and you never touch the remote. **Show the dartboard** puts your board next to the score – live from the camera, straightened, with the darts of the visit marked. Any other screen works too: open the link in its browser. **Effects: Full, Light or Off** – Light is smoother on weaker TVs such as Fire TV sticks.
+<p align="center"><img src="https://raw.githubusercontent.com/Wadim-dev/DartNest_ha/main/docs/images/tv-games.png" alt="Killer with lives, Football with the ball, Halve-It with the target and Cricket with marks on the TV" width="900"></p>
+
+Open **DartNest → TV**, tick your TV and tap **Show on TV** – the score appears big on **Fire TV or Google TV**, live with every dart. Every game shows what counts in it: lives in Killer, the target in Halve-It, the ball in Football, marks in Cricket. Between games the TV shows the clock, the ranking and the last games. Switch on **Show by itself when a game starts** and you never touch the remote. **Show the dartboard** puts your board next to the score – live from the camera, straightened, with the darts of the visit marked. Any other screen works too: open the link in its browser. **Effects: Full, Light or Off** – Light is smoother on weaker TVs such as Fire TV sticks.
 
 <p align="center"><img src="https://raw.githubusercontent.com/Wadim-dev/DartNest_ha/main/docs/images/live.gif" alt="Live effects on the TV: on for 180, the board cracks at the 180, and the match win with the board bursting into the winner screen" width="900"></p>
 
