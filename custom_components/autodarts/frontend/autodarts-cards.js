@@ -152,6 +152,9 @@
   // texts of the further light effects (1.15)
   Object.assign(TEXTE.en, {e_herzschlag: 'Heartbeat', e_stroboskop: 'Strobe', e_ausblenden: 'Fade out', e_wechsel: 'Two colours', e_welle: 'Rainbow wave', e_konfetti: 'Confetti', e_lauflicht: 'Chaser', e_funkeln: 'Sparkle', e_polizei: 'Police', e_feuer: 'Fire', e_gewitter: 'Thunderstorm', color2: 'Second colour', fx_more: 'Several lights: wave, chaser, sparkle and police spread over them.' });
   Object.assign(TEXTE.de, {e_herzschlag: 'Herzschlag', e_stroboskop: 'Stroboskop', e_ausblenden: 'Ausblenden', e_wechsel: 'Zwei Farben', e_welle: 'Regenbogen-Welle', e_konfetti: 'Konfetti', e_lauflicht: 'Lauflicht', e_funkeln: 'Funkeln', e_polizei: 'Polizei', e_feuer: 'Feuer', e_gewitter: 'Gewitter', color2: 'Zweite Farbe', fx_more: 'Mehrere Lampen: Welle, Lauflicht, Funkeln und Polizei verteilen sich auf sie.' });
+  // what happens after a light effect (1.43)
+  Object.assign(TEXTE.en, { after: 'After the effect', a_vorher: 'Back to how it was', a_bleiben: 'Stay as they are', a_aus: 'Switch off', a_preset: 'WLED preset …', after_preset: 'Preset after the effect', after_rest: 'Other lights go back to how they were.', after_short: 'then {x}' });
+  Object.assign(TEXTE.de, { after: 'Nach dem Effekt', a_vorher: 'Zurück wie vorher', a_bleiben: 'So bleiben', a_aus: 'Ausschalten', a_preset: 'WLED-Preset …', after_preset: 'Preset nach dem Effekt', after_rest: 'Andere Lampen gehen zurück, wie sie waren.', after_short: 'danach {x}' });
   // texts of the caller card (1.16)
   Object.assign(TEXTE.en, { caller_title: 'Caller', d_caller: 'Announces scores, checkouts and walk-on songs on your speakers', caller_off_hint: 'Off', caller_on_hint: 'On', caller_run: 'Caller on', speakers: 'Speakers', voice: 'Voice', no_voice: 'No voice yet. Add one under Settings → Voice assistants (e.g. Piper, Google Translate).', pack: 'Sound pack', only_voice: 'Voice only', n_files: '{n} sounds', pack_hint: 'Own packs: Media → My media → autodarts → caller → new folder, upload sounds named like 180.mp3, 140.mp3, bust.mp3, leg.mp3, match.mp3, game_on.mp3, require.mp3, name_alex.mp3. Missing sounds are spoken, unless "Pack sounds only" is on.', k_nur_pack: 'Pack sounds only', inv_sum: '{a} of {m} sounds there', inv_fehlt: '{n} missing', inv_worte: 'Calls', inv_namen: 'Player names – at leg, set, match, rest and walk-on', inv_zahlen: 'Numbers – score of every visit and rest after require', inv_tip: 'Green = there, red = missing. Upload a missing sound under exactly this name (mp3, wav, ogg, m4a or flac) to Media → My media → autodarts → caller → this pack. "You require 92" is joined from name, require and 92.',
     pw_bust: 'Bust – instead of the score when the visit does not count', pw_game_on: 'At the start of a game, after the walk-on songs', pw_require: '"you require" – after the name, before the rest (170 or less)', pw_leg: 'Leg won – then the name', pw_set: 'Set won – then the name', pw_match: 'Match won – then the name', pw_nine: 'Nine-darter – then the name', pw_tournament: 'Tournament won – after the name', pw_walk: 'Walk-on: before the name and the song', pw_shanghai: 'Shanghai (game Shanghai)', pw_killer: 'A player becomes killer (Killer)', pw_eliminated: 'A player is out (Killer, Elimination)', pw_gotcha: 'Gotcha: another player back to zero', pw_goal: 'Goal (Football)', k_nur_pack_an: 'Only the sounds of the pack play. What it does not have stays silent – no voice in between.', k_nur_pack_aus: 'What the pack does not have is spoken by the voice.', say_what: 'Announce', c_punkte: 'Scores', c_rest: 'You require …', c_ende: 'Game shot', c_besondere: 'Specials (9-darter, Shanghai …)', c_ton_dart: 'Every dart', c_ton_moment: 'Fanfares (180, checkout …)', c_ton_publikum: 'Cheering crowd', c_ton_spannung: 'Suspense (riser, heartbeat)', k_toene: 'Sound effects', c_game_on: 'Game on', c_walkon: 'Walk-on songs', walkons: 'Walk-on songs', walk_secs: 'Play time', no_song: 'none', songs_hint: 'Songs: Media → My media → autodarts → walkon → upload music files. They play at the start of a game, then "Game on".', no_songs: 'No songs yet.', no_players_yet: 'Create players first.', no_speakers: 'Choose at least one speaker.', test_caller: 'Test', saved: 'Saved' });
@@ -3097,6 +3100,7 @@ ha-card.fx-stoss{animation:fx-stoss .45s ease-out}
         const MUSTER = { feuer: '#ff6d00;background:linear-gradient(135deg,#ff1744,#ffab00)', polizei: '#2962ff;background:linear-gradient(90deg,#f00 50%,#0028ff 50%)' };
         const rb = OHNE_FARBE.includes(x.effekt) && !MUSTER[x.effekt], f = MUSTER[x.effekt] || (x.effekt === 'wechsel' ? hex(x.farbe) + ';background:linear-gradient(135deg,' + hex(x.farbe) + ' 50%,' + hex(x.farbe2 || [0, 0, 255]) + ' 50%)' : hex(x.farbe));
         s += '<div class="lr feld' + (x.aktiv ? '' : ' aus') + '"><span class="pk' + (rb ? ' rb' : '') + '" style="' + (rb ? '' : 'background:' + f + ';--lf:' + f) + '"></span><span class="tx"><b>' + esc(t('ev_' + x.ereignis)) + '</b><small><ha-icon icon="' + LICHT_FX[x.effekt] + '" style="--mdc-icon-size:14px"></ha-icon> ' + esc(x.effekt === 'lampe' && x.lampen_effekt ? x.lampen_effekt : x.effekt === 'preset' && x.preset ? x.preset : t('e_' + x.effekt)) + ' · ' + t('seconds', { n: x.dauer }) + ' · ' +
+          (x.danach && x.danach !== 'vorher' ? esc(t('after_short', { x: x.danach === 'preset' ? x.danach_preset : t('a_' + x.danach) })) + ' · ' : '') +
           esc(x.lichter.map(l => this._name(l)).join(', ')) + '</small></span>' +
           '<button data-act="test" data-i="' + i + '" title="' + t('test') + '"><ha-icon icon="mdi:play"></ha-icon></button>' +
           '<button data-act="aktiv" data-i="' + i + '" title="' + (x.aktiv ? t('active') : t('inactive')) + '"><ha-icon icon="' + (x.aktiv ? 'mdi:toggle-switch' : 'mdi:toggle-switch-off-outline') + '"></ha-icon></button>' +
@@ -3125,6 +3129,7 @@ ha-card.fx-stoss{animation:fx-stoss .45s ease-out}
         (e.effekt === 'wechsel' ? '<input type="color" data-f="farbe2" title="' + t('color2') + '" value="' + hex(e.farbe2 || [0, 0, 255]) + '">' : '') +
         '<input type="range" min="1" max="100" data-f="helligkeit" value="' + e.helligkeit + '"><b class="hw">' + e.helligkeit + ' %</b></div>') +
         '<label>' + t('duration') + '</label><div class="stepper"><button class="feld" data-act="dauer" data-v="-1">−</button><b>' + t('seconds', { n: e.dauer }) + '</b><button class="feld" data-act="dauer" data-v="1">+</button></div>' +
+        this._danach(e, wled) +
         '<label>' + t('lights') + ' · ' + t('n_lights', { n: e.lichter.length }) + '</label><input type="search" data-f="such" placeholder="' + t('search') + '" value="' + esc(this._such || '') + '">' +
         (e.effekt === 'lampe' || e.effekt === 'preset' ? '<div class="klein">' + t(e.effekt === 'lampe' ? 'only_fx' : 'only_wled') + '</div>' : '') +
         (['welle', 'lauflicht', 'funkeln', 'polizei'].includes(e.effekt) ? '<div class="klein">' + t('fx_more') + '</div>' : '') +
@@ -3139,15 +3144,31 @@ ha-card.fx-stoss{animation:fx-stoss .45s ease-out}
         else if (k === 'farbe2') e.farbe2 = rgb(f.value);
         else if (k === 'helligkeit') { e.helligkeit = +f.value; box.querySelector('.hw').textContent = f.value + ' %'; }
         else if (k === 'ereignis') e.ereignis = f.value;
-        else if (k === 'lampen_effekt' || k === 'preset') e[k] = f.value;
+        else if (k === 'lampen_effekt' || k === 'preset' || k === 'danach_preset') e[k] = f.value;
+        else if (k === 'danach') { e.danach = f.value; this._neuZeigen(); }
         else if (k === 'tempo' || k === 'staerke') { e[k] = +f.value; f.nextElementSibling.textContent = Math.round(f.value / 2.55) + ' %'; }
         else if (k === 'such') { this._such = f.value; clearTimeout(this._sw); this._sw = setTimeout(() => { this._editor(); const i = this._r.querySelector('[data-f=such]'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); }
       }));
       box.querySelectorAll('[data-l]').forEach(c => c.addEventListener('change', () => {
         const id = c.dataset.l; e.lichter = c.checked ? e.lichter.concat(id) : e.lichter.filter(x => x !== id);
-        if (e.effekt === 'lampe' || e.effekt === 'preset') { const y = this._r.querySelector('.mbox').scrollTop; this._editor(); this._r.querySelector('.mbox').scrollTop = y; return; }
+        if (e.effekt === 'lampe' || e.effekt === 'preset' || wled[id]) { this._neuZeigen(); return; }
         box.querySelector('.ll').previousElementSibling.previousElementSibling.textContent = t('lights') + ' · ' + t('n_lights', { n: e.lichter.length });
       }));
+    }
+    // draw the editor again without jumping to the top
+    _neuZeigen() { const y = this._r.querySelector('.mbox').scrollTop; this._editor(); this._r.querySelector('.mbox').scrollTop = y; }
+    // what happens after the effect; a preset can be chosen when a ticked light is WLED and has presets
+    _danach(e, wled) {
+      const presets = [...new Set(e.lichter.flatMap(id => (wled[id] && wled[id].presets) || []))];
+      const arten = ['vorher', 'bleiben', 'aus'].concat(presets.length ? ['preset'] : []);
+      if (!arten.includes(e.danach)) e.danach = 'vorher';
+      let s = '<label>' + t('after') + '</label><select data-f="danach">' + arten.map(x => '<option value="' + x + '"' + (x === e.danach ? ' selected' : '') + '>' + t('a_' + x) + '</option>').join('') + '</select>';
+      if (e.danach === 'preset') {
+        if (!presets.includes(e.danach_preset)) e.danach_preset = presets[0];
+        s += '<label>' + t('after_preset') + '</label><select data-f="danach_preset">' + presets.map(x => '<option' + (x === e.danach_preset ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</select>' +
+          (e.lichter.some(id => !wled[id]) ? '<div class="klein">' + t('after_rest') + '</div>' : '');
+      }
+      return s;
     }
     _extra(e, wled, fxl, alle) {
       // choices for the light's own effects and WLED presets, taken from the chosen lights (or all fitting ones)
@@ -3172,7 +3193,8 @@ ha-card.fx-stoss{animation:fx-stoss .45s ease-out}
       return '';
     }
     _regel(e) {
-      const r = { id: e.id, ereignis: e.ereignis, lichter: e.lichter, effekt: e.effekt, farbe: e.farbe, farbe2: e.farbe2 || [0, 0, 255], helligkeit: e.helligkeit, dauer: e.dauer, aktiv: e.aktiv !== false };
+      const r = { id: e.id, ereignis: e.ereignis, lichter: e.lichter, effekt: e.effekt, farbe: e.farbe, farbe2: e.farbe2 || [0, 0, 255], helligkeit: e.helligkeit, dauer: e.dauer, aktiv: e.aktiv !== false, danach: e.danach || 'vorher' };
+      if (r.danach === 'preset') r.danach_preset = e.danach_preset || '';
       if (e.effekt === 'lampe') Object.assign(r, { lampen_effekt: e.lampen_effekt || '', tempo: e.tempo == null ? null : e.tempo, staerke: e.staerke == null ? null : e.staerke });
       if (e.effekt === 'preset') r.preset = e.preset || '';
       return r;
