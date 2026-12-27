@@ -3,6 +3,18 @@
 Each version lists the changes in English and German. The release notes on GitHub
 and in the Home Assistant update dialog are taken from this file automatically.
 
+## 1.43.0
+
+- **WLED goes back to the preset from before** ([#46](https://github.com/Wadim-dev/DartNest_ha/issues/46)). After a light effect a WLED strip often stayed white, and other outputs of the same controller (e.g. white PWM lights) did not come back. DartNest now selects the preset or playlist again that was active before. If none was active, everything the effect changed goes back: all segments, colour, effect, speed, intensity and palette.
+- **You choose what happens after the effect.** New field *After the effect* in the light effect editor: back to how it was (default), stay as they are, switch off, or a WLED preset of your choice.
+- **Exact colours.** Lights with a white channel (RGBW, RGBWW) get their exact colour back instead of a converted one. An effect that starts while the lights are still going back no longer takes the effect colour for the normal state.
+
+**Deutsch**
+
+- **WLED kehrt zum vorherigen Preset zurück** ([#46](https://github.com/Wadim-dev/DartNest_ha/issues/46)). Nach einem Lichteffekt blieb ein WLED-Streifen oft weiß, und andere Ausgänge desselben Controllers (z. B. weiße PWM-Lampen) kamen nicht zurück. DartNest wählt jetzt wieder das Preset oder die Playlist, die vorher aktiv war. War keins aktiv, geht alles zurück, was der Effekt geändert hat: alle Segmente, Farbe, Effekt, Tempo, Stärke und Palette.
+- **Du wählst, was nach dem Effekt passiert.** Neues Feld *Nach dem Effekt* im Lichteffekt-Editor: zurück wie vorher (Standard), so bleiben, ausschalten oder ein WLED-Preset deiner Wahl.
+- **Genaue Farben.** Lampen mit Weißkanal (RGBW, RGBWW) bekommen ihre genaue Farbe zurück statt einer umgerechneten. Ein Effekt, der startet, während die Lampen noch zurückgehen, hält nicht mehr die Effektfarbe für den Normalzustand.
+
 ## 1.42.1
 
 - **Ready for coming Home Assistant versions.** The board name is now looked up in the device registry the way current Home Assistant versions ask for. The old lookup logged a warning and stops working in Home Assistant 2027.8. Nothing changes for you.
